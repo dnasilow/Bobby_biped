@@ -160,3 +160,8 @@ where it already is (so nothing jumps), checks temperature (stops at 65 C) and s
   MIT licence (`robot/LICENSE-PyLX-16A`); a copy of the original folder is in
   `legacy/2023/hardware/PyLX-16A/`.
 - Physics by [PyBullet](https://pybullet.org).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The bundled PyLX-16A files (`robot/lx16a.py` and
+`legacy/2023/hardware/PyLX-16A/`) keep their own MIT licence and copyright notice.
