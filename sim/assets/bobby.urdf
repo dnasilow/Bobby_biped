@@ -1,0 +1,485 @@
+<?xml version="1.0" ?>
+<!--
+  Bobby (Columbia Robotics Studio, spring 2023). Fixed copy of legacy/2023/simulation/Myrobot.urdf.
+  Changes vs. the 2023 file:
+    * Body centre of mass moved up by the mesh offset (0.3013 m). The CAD value 0.00855 m is
+      relative to the Body.STL origin, which sits 0.3013 m above the link frame, so the old file
+      put the body's COM at foot level and made the robot unrealistically hard to tip over.
+    * Mesh paths point at meshes/.
+  Inertia tensors are still zero: PyBullet recomputes them from the collision shapes as long as
+  the model is NOT loaded with URDF_USE_INERTIA_FROM_FILE.
+  Joint order in PyBullet (depth-first): 0 left_hip, 1 left_leg_top, 2 left_leg_bottom, 3 left_feet,
+  4 left_link_top, 5 left_mid_link, 6 left_bottom_link, 7 right_hip, 8 right_leg_top,
+  9 right_leg_bottom, 10 right_feet, 11 right_link_top, 12 right_mid_link, 13 right_bottom_link.
+-->
+<robot name="bobby">
+  	<link name="Body">
+    		<inertial>
+			<origin xyz="0.00309 0.00032 0.30985" rpy="0 0 0"/>
+      			<mass value=".45552"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+      			<origin xyz="0 0 0.3013" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Body.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="white">
+        			<color rgba="1 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+      			<origin xyz="0 0 0.3013" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Body.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<link name="Hip Left">
+    		<inertial>
+			<origin xyz="-0.00312 0.00011 -0.04046" rpy="0 0 0"/>
+      			<mass value=".0569"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Hip Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+  			<material name="Blue">
+    				<color rgba="0 0 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Hip Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<link name="Hip Right">
+    		<inertial>
+			<origin xyz="-0.00312 -0.00011 -0.04046" rpy="0 0 0"/>
+      			<mass value=".0569"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Hip Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+  			<material name="Blue">
+    				<color rgba="0 0 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Hip Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_hip" type="revolute">
+		<parent link="Body"/>
+		<child link="Hip Left"/>
+		<origin xyz="0.00127 0.07 0.2832"/>
+		<axis xyz="1 0 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+	<joint name="right_hip" type="revolute">
+		<parent link="Body"/>
+		<child link="Hip Right"/>
+		<origin xyz="0.00127 -0.07 0.2832"/>
+		<axis xyz="1 0 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+	<link name="Leg Top Left">
+    		<inertial>
+			<origin xyz="0 0.00012 -0.07206" rpy="0 0 0"/>
+      			<mass value=".05849"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Leg Top Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="red">
+        			<color rgba="1 0 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Leg Top Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_leg_top" type="revolute">
+		<parent link="Hip Left"/>
+		<child link="Leg Top Left"/>
+		<origin xyz="0 0.00088 -0.0581"/>
+		<axis xyz="0 1 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+	<link name="Leg Top Right">
+    		<inertial>
+			<origin xyz="0 -0.00012 -0.07206" rpy="0 0 0"/>
+      			<mass value=".05849"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Leg Top Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="red">
+        			<color rgba="1 0 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Leg Top Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_leg_top" type="revolute">
+		<parent link="Hip Right"/>
+		<child link="Leg Top Right"/>
+		<origin xyz="0 -0.00088 -0.0581"/>
+		<axis xyz="0 1 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Leg Bottom Left">
+    		<inertial>
+			<origin xyz="0.00007 0 -0.05186" rpy="0 0 0"/>
+      			<mass value=".02469"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Leg Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="green">
+        			<color rgba="0 1 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Leg Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_leg_bottom" type="revolute">
+		<parent link="Leg Top Left"/>
+		<child link="Leg Bottom Left"/>
+		<origin xyz="0 0.00088 -0.1021"/>
+		<axis xyz="0 1 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Leg Bottom Right">
+    		<inertial>
+			<origin xyz="0.00007 0 -0.05186" rpy="0 0 0"/>
+      			<mass value=".02469"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Leg Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="green">
+        			<color rgba="0 1 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Leg Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_leg_bottom" type="revolute">
+		<parent link="Leg Top Right"/>
+		<child link="Leg Bottom Right"/>
+		<origin xyz="0 -0.00088 -0.1021"/>
+		<axis xyz="0 1 0" />
+		<limit effort="1.667" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Feet Left">
+    		<inertial>
+			<origin xyz="0.00927 -0.00019 -0.01664" rpy="0 0 0"/>
+      			<mass value=".02469"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Feet Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="yellow">
+        			<color rgba="1 1 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Feet Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_feet" type="revolute">
+		<parent link="Leg Bottom Left"/>
+		<child link="Feet Left"/>
+		<origin xyz="0 0 -0.095"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Feet Right">
+    		<inertial>
+			<origin xyz="0.00927 0.0009 -0.01664" rpy="0 0 0"/>
+      			<mass value=".02469"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Feet Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="yellow">
+        			<color rgba="1 1 0 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Feet Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_feet" type="revolute">
+		<parent link="Leg Bottom Right"/>
+		<child link="Feet Right"/>
+		<origin xyz="0 0 -0.095"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Link Top Left">
+    		<inertial>
+			<origin xyz="-0.00024 0 -0.0498" rpy="0 0 0"/>
+      			<mass value=".00409"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Top.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Top.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_link_top" type="revolute">
+		<parent link="Hip Left"/>
+		<child link="Link Top Left"/>
+		<origin xyz="-0.03581 0 -0.0581"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Link Top Right">
+    		<inertial>
+			<origin xyz="-0.00024 0 -0.0498" rpy="0 0 0"/>
+      			<mass value=".00409"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Top.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Top.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_link_top" type="revolute">
+		<parent link="Hip Right"/>
+		<child link="Link Top Right"/>
+		<origin xyz="-0.03581 0 -0.0581"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="1"/>
+	</joint>
+
+
+	<link name="Link Mid Left">
+    		<inertial>
+			<origin xyz="0.01113 -0.002 0" rpy="0 0 0"/>
+      			<mass value=".00762"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Mid Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Mid Left.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_mid_link" type="revolute">
+		<parent link="Link Top Left"/>
+		<child link="Link Mid Left"/>
+		<origin xyz="0 0.00175 -0.1021"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+
+	<link name="Link Mid Right">
+    		<inertial>
+			<origin xyz="0.01113 0.002 0" rpy="0 0 0"/>
+      			<mass value=".00762"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Mid Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Mid Right.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_mid_link" type="revolute">
+		<parent link="Link Top Right"/>
+		<child link="Link Mid Right"/>
+		<origin xyz="0 -0.00175 -0.1021"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+	<link name="Link Bottom Left">
+    		<inertial>
+			<origin xyz="0 0 -0.0284" rpy="0 0 0"/>
+      			<mass value=".00664"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="left_bottom_link" type="revolute">
+		<parent link="Link Mid Left"/>
+		<child link="Link Bottom Left"/>
+		<origin xyz="0 -0.00175 0"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+	<link name="Link Bottom Right">
+    		<inertial>
+			<origin xyz="0 0 -0.0284" rpy="0 0 0"/>
+      			<mass value=".00664"/>
+      			<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    		</inertial>
+    		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+				<mesh filename="meshes/Link Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+       		<material name="cyan">
+        			<color rgba="0 1 1 1"/>
+      			</material>
+    		</visual>
+    		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+      			<geometry>
+	 			<mesh filename="meshes/Link Bottom.STL" scale="0.001 0.001 0.001"/>
+      			</geometry>
+    		</collision>
+  	</link>
+
+	<joint name="right_bottom_link" type="revolute">
+		<parent link="Link Mid Right"/>
+		<child link="Link Bottom Right"/>
+		<origin xyz="0 0.00175 0"/>
+		<axis xyz="0 1 0" />
+		<limit effort="0" lower="-2.0944" upper="2.0944" velocity="5.5"/>
+	</joint>
+
+
+</robot>
+

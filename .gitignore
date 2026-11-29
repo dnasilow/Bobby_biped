@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Training results: one folder per run, regenerate with sim/train.py.
+# Gaits worth keeping are copied to robot/gaits/.
+runs/
+
+# Made on the robot by calibrate.py; it belongs to one physical build, so it stays there.
+robot/calibration.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json

@@ -1,0 +1,122 @@
+{
+  "fitness": 0.636987532950364,
+  "nominal": {
+    "fitness": 0.5626450741320643,
+    "dx_m": 0.6984843884244086,
+    "dy_m": 0.09208704470595305,
+    "speed_m_s": 0.06984843884244087,
+    "fell": false,
+    "fall_time_s": null,
+    "mean_tilt_deg": 1.7959158387873568,
+    "energy_j": 20.38048553137081,
+    "physics": {}
+  },
+  "randomized": {
+    "falls": 10,
+    "mean_dx_m": 0.42158045219684287,
+    "min_dx_m": -0.058514987968128394
+  },
+  "params": {
+    "symmetric": true,
+    "clamp_rad": 0.9,
+    "freq_hz": 0.9408418620862801,
+    "joints": {
+      "left_hip": {
+        "a": -0.009582587196930933,
+        "b": 0.03535462746926399,
+        "c": 2.1387562354429064,
+        "d": 0.029662993068913707,
+        "e": 0.3807343352511994
+      },
+      "left_leg_top": {
+        "a": 0.226900412916253,
+        "b": 0.09397385860254394,
+        "c": 0.25321023815992894,
+        "d": 0.026706445602062083,
+        "e": 4.493244827652202
+      },
+      "left_leg_bottom": {
+        "a": -0.30066943046640376,
+        "b": 0.35481547811688663,
+        "c": 0.9987144679136732,
+        "d": 0.03216291733703497,
+        "e": 2.645663228843743
+      }
+    }
+  },
+  "args": {
+    "iters": 400,
+    "workers": 8,
+    "duration": 10.0,
+    "random_starts": 20,
+    "sigma": 0.05,
+    "goal": "stable",
+    "randomize": false,
+    "trials": 4,
+    "push": 1.0,
+    "mass": null,
+    "free": false,
+    "init": "runs\\20261127-195050\\best.json",
+    "seed": 0
+  },
+  "sim_config": {
+    "dt": 0.004166666666666667,
+    "control_hz": 60.0,
+    "settle_s": 1.0,
+    "ramp_s": 0.5,
+    "duration_s": 10.0,
+    "friction": 0.8,
+    "position_gain": 0.5,
+    "latency_s": 0.03,
+    "total_mass_kg": null,
+    "push_n": 1.0,
+    "fall_height": 0.2,
+    "fall_tilt_deg": 45.0,
+    "drift_weight": 0.5,
+    "tilt_weight": 0.05,
+    "fall_penalty": 2.0
+  },
+  "workers": [
+    {
+      "worker": 0,
+      "seed": 0,
+      "fitness": 0.5368419610184875
+    },
+    {
+      "worker": 1,
+      "seed": 1,
+      "fitness": 0.39622182205179124
+    },
+    {
+      "worker": 2,
+      "seed": 2,
+      "fitness": 0.587489898466217
+    },
+    {
+      "worker": 3,
+      "seed": 3,
+      "fitness": 0.636987532950364
+    },
+    {
+      "worker": 4,
+      "seed": 4,
+      "fitness": 0.4878829623466897
+    },
+    {
+      "worker": 5,
+      "seed": 5,
+      "fitness": 0.5729043547940247
+    },
+    {
+      "worker": 6,
+      "seed": 6,
+      "fitness": 0.4475073916623553
+    },
+    {
+      "worker": 7,
+      "seed": 7,
+      "fitness": 0.4864346919199047
+    }
+  ],
+  "minutes": 29.3
+}
